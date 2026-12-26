@@ -14,6 +14,13 @@ app.use(cors({
     credentials: true
 }))
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Server is running"
+    });
+});
+
 app.use("/api/auth", authRouter);
 app.use("/api/food", foodRouter);
 app.use("/api/food-partner", foodPartnerRouter);
