@@ -20,7 +20,7 @@ const upload = multer({
 const foodRouter = Router();
 
 foodRouter.post("/", authFoodPartner, upload.single("video"), createFood);
-foodRouter.get("/", authUser, getFoodItems);
+foodRouter.get("/", getFoodItems);
 
 foodRouter.post("/like", authUser, likeFood);
 foodRouter.post("/save", authUser, saveFood);

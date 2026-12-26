@@ -35,7 +35,9 @@ export default function Home() {
             timeout: 5000,
             signal: controller.signal,
           }).catch(error => {
-            if (error.response?.status === 404) return { data: { savedFood: [] } }
+            if ([401, 404].includes(error.response?.status)) {
+              return { data: { savedFood: [] } }
+            }
             throw error
           }),
         ])
