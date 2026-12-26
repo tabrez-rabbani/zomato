@@ -1,0 +1,128 @@
+@import './theme.css';
+
+.auth {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 20px;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.auth section {
+  width: min(100%, 400px);
+}
+
+.auth-brand {
+  color: var(--accent);
+  font: italic 900 2rem/1 system-ui, sans-serif;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+.auth a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth nav {
+  display: flex;
+  margin: 10px 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth nav a {
+  flex: 1;
+  text-wrap: balance;
+  padding: 10px 6px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.auth nav a.active {
+  border-color: currentColor;
+  color: var(--accent);
+}
+
+.auth h1 {
+  margin-bottom: 14px;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+
+.auth form {
+  display: grid;
+  gap: 10px;
+}
+
+.auth label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.auth input,
+.auth button {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  min-height: 40px;
+  border-radius: 6px;
+  font: 1rem system-ui, sans-serif;
+}
+
+.auth input {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.auth :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.auth button {
+  grid-column: 1 / -1;
+  min-height: 44px;
+  margin-top: 6px;
+  border: 0;
+  background: var(--button);
+  color: var(--button-text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth button:hover {
+  background: var(--button-hover);
+}
+
+.auth-footer {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .auth .partner-register {
+    width: min(100%, 600px);
+  }
+
+  .partner-register form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+}

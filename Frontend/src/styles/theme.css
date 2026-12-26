@@ -1,0 +1,24 @@
+:root {
+  color-scheme: light;
+  --background: #faf8f7;
+  --surface: #fff;
+  --text: #242124;
+  --muted: #696469;
+  --border: #dedadd;
+  --accent: #c9223e;
+  --button: #cf233f;
+  --button-hover: #b71c35;
+  --button-text: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #131214;
+    --surface: #201f22;
+    --text: #faf7f8;
+    --muted: #bdb8bf;
+    --border: #48444a;
+    --accent: #ff788c;
+  }
+}

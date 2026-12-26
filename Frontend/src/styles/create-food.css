@@ -1,0 +1,149 @@
+@import './theme.css';
+
+.create-food-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.create-food-card {
+  width: min(100%, 400px);
+}
+
+.create-food-heading {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font: italic 900 2rem/1 system-ui, sans-serif;
+  letter-spacing: -0.06em;
+}
+
+.create-food-card h1 {
+  margin: 14px 0 4px;
+  font-size: 1.375rem;
+  letter-spacing: -0.03em;
+}
+
+.create-food-subtitle {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.create-food-form {
+  display: grid;
+  gap: 10px;
+}
+
+.create-food-label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.create-food-input,
+.create-food-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem system-ui, sans-serif;
+}
+
+.create-food-input {
+  min-height: 40px;
+  padding: 8px 10px;
+}
+
+.create-food-textarea {
+  min-height: 104px;
+  resize: vertical;
+  padding: 12px;
+}
+
+.create-food-input::file-selector-button {
+  min-height: 44px;
+  margin: -8px 10px -8px -10px;
+  padding: 10px 12px;
+  border: 0;
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.875rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.create-food-preview {
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  max-height: 360px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.create-food-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.create-food-message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.create-food-message.error {
+  border: 1px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+}
+
+.create-food-submit {
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--button);
+  color: var(--button-text);
+  font: 700 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.create-food-submit:hover {
+  background: var(--button-hover);
+}
+
+.create-food-submit:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.create-food-page :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 640px) {
+  .create-food-page {
+    padding: 40px 20px;
+  }
+
+  .create-food-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .create-food-label:nth-child(1),
+  .create-food-label:nth-child(2),
+  .create-food-preview,
+  .create-food-message,
+  .create-food-submit {
+    grid-column: 1 / -1;
+  }
+}
